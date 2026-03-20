@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cálculos - Dulce Delicia</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background-color:#fff5f8;
+text-align:center;
+}
+
+nav{
+background-color:#ffb6c1;
+padding:12px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-right:15px;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#ffe4ec;
+}
+
+h1{
+margin-top:30px;
+color:#ff8fa3;
+}
+
+.contenedor{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.caja{
+background:white;
+padding:25px;
+width:280px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+button{
+background:#ffb6c1;
+border:none;
+padding:10px 15px;
+margin:5px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff8fa3;
+color:white;
+}
+
+.resultado{
+margin-top:10px;
+font-weight:bold;
+color:#ff8fa3;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<nav>
+<a href="index.html">Inicio</a>
+<a href="nosotros.html">Nosotros</a>
+<a href="servicios.html">Servicios</a>
+<a href="contacto.html">Contacto</a>
+<a href="galeria.html">Galería</a>
+<a href="Galería.html">Cálculos</a>
+</nav></nav>
+
+<h1>Herramientas de Cálculo</h1>
+
+<div class="contenedor">
+
+<!-- CALCULADORA -->
+<div class="caja">
+<h2>Calculadora</h2>
+
+<input type="number" id="num1" placeholder="Número 1">
+<input type="number" id="num2" placeholder="Número 2">
+
+<div>
+<button onclick="calcular('+')">+</button>
+<button onclick="calcular('-')">-</button>
+<button onclick="calcular('*')">×</button>
+<button onclick="calcular('/')">÷</button>
+</div>
+
+<p class="resultado" id="resultado">Resultado: </p>
+</div>
+
+<!-- TEMPERATURA -->
+<div class="caja">
+<h2>Conversor de Temperatura</h2>
+
+<input type="number" id="temp" placeholder="Ingrese temperatura">
+
+<div>
+<button onclick="celsiusAF()">°C a °F</button>
+<button onclick="fahrenheitAC()">°F a °C</button>
+</div>
+
+<p class="resultado" id="tempResultado">Resultado: </p>
+</div>
+
+</div>
+
+<script>
+
+function calcular(operador){
+let n1 = parseFloat(document.getElementById("num1").value);
+let n2 = parseFloat(document.getElementById("num2").value);
+let res;
+
+if(operador === '+') res = n1 + n2;
+if(operador === '-') res = n1 - n2;
+if(operador === '*') res = n1 * n2;
+if(operador === '/') res = n1 / n2;
+
+document.getElementById("resultado").innerText = "Resultado: " + res;
+}
+
+function celsiusAF(){
+let temp = parseFloat(document.getElementById("temp").value);
+let res = (temp * 9/5) + 32;
+document.getElementById("tempResultado").innerText = temp + "°C = " + res + "°F";
+}
+
+function fahrenheitAC(){
+let temp = parseFloat(document.getElementById("temp").value);
+let res = (temp - 32) * 5/9;
+document.getElementById("tempResultado").innerText = temp + "°F = " + res.toFixed(2) + "°C";
+}
+
+</script>
+
+</body>
+</html>
